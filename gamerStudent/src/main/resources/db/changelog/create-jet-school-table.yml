@@ -1,0 +1,35 @@
+databaseChangeLog:
+  - changeSet:
+      id: 1-create-student-jet-table
+      author: Nargiz Aliyeva
+      changes:
+        - createTable:
+            tableName: Student-Jet
+            columns:
+              - column:
+                  name: id
+                  type: BIGINT
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: name
+                  type: VARCHAR(255)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: sunname
+                  type: VARCHAR(255)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: age
+                  type: INT
+                  constraints:
+                    nullable: true
+              - column:
+                  name: cityCode
+                  type: VARCHAR(255)
+                  constraints:
+                    nullable: true

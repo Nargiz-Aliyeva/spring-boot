@@ -1,0 +1,66 @@
+databaseChangeLog:
+  - changeSet:
+      id: create-patient-table
+      author: NargizAliyeva
+      changes:
+
+        - createTable:
+            tableName: patient
+            columns:
+              - column:
+                  name: id
+                  type: BIGINT
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+
+              - column:
+                  name: patient_name
+                  type: VARCHAR(255)
+                  constraints:
+                    nullable: false
+
+              - column:
+                  name: sur_name
+                  type: VARCHAR(255)
+                  constraints:
+                    nullable: false
+
+              - column:
+                  name: age
+                  type: INT
+                  constraints:
+                    nullable: false
+
+              - column:
+                  name: balance
+                  type: DOUBLE PRECISION
+                  constraints:
+                    nullable: false
+
+              - column:
+                  name: blood_group_enums
+                  type: VARCHAR(50)
+                  constraints:
+                    nullable: false
+
+              - column:
+                  name: desies_enums
+                  type: VARCHAR(50)
+                  constraints:
+                    nullable: false
+
+              - column:
+                  name: doctor_id
+                  type: BIGINT
+                  constraints:
+                    nullable: true
+
+        - addForeignKeyConstraint:
+            baseTableName: patient
+            baseColumnNames: doctor_id
+            referencedTableName: doctor_table
+            referencedColumnNames: id
+            constraintName: fk_patient_doctor_id
+            onDelete: SET NULL

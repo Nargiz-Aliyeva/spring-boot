@@ -1,0 +1,5 @@
+databaseChangeLog:
+  - include:
+      file: changelog/db/doctor.yaml
+  - include:
+      file: changelog/db/patient.yaml
